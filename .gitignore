@@ -1,0 +1,6 @@
+.env
+*.db
+__pycache__/
+.pytest_cache/
+.chaukanna_secret
+=0.0.9

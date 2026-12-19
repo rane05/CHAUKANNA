@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chaukanna – A Flight Simulator for Fraud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=20261219b">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="mobile-bar">
+    <a href="#dashboard" style="display:flex;align-items:center;gap:9px;font-family:'Source Serif 4',serif;font-weight:700;font-size:19px">
+      <span data-icon="brand"></span>CHAUKANNA
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+      <span data-icon="menu"></span> Menu
+    </button>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <a class="side-link" href="#dashboard" data-route="dashboard"><span data-icon="home"></span>Dashboard</a>
+    <a class="side-link" href="#detective" data-route="detective"><span data-icon="detective"></span>Scam Detective</a>
+    <a class="side-link" href="#setup" data-route="setup"><span data-icon="phone"></span>Scam Simulator</a>
+    <a class="side-link" href="#progress" data-route="progress"><span data-icon="chart"></span>My Progress</a>
+    <a class="side-link" href="#help" data-route="help"><span data-icon="help"></span>Help</a>
+    <a class="side-link" href="#settings" data-route="settings"><span data-icon="settings"></span>Settings</a>
+    <a class="side-link" href="#auth" id="mobile-auth-link"><span data-icon="user"></span>Sign in</a>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div>
+        <a class="brand-block" href="#dashboard">
+          <span data-icon="brand"></span>
+          <div>
+            <div class="brand-title">CHAUKANNA</div>
+            <div class="brand-sub">Flight Simulator for Fraud</div>
+          </div>
+        </a>
+        <nav class="side-nav" id="nav-links">
+          <a class="side-link" href="#dashboard" data-route="dashboard"><span data-icon="home"></span>Dashboard</a>
+          <a class="side-link" href="#detective" data-route="detective"><span data-icon="detective"></span>Scam Detective</a>
+          <a class="side-link" href="#setup" data-route="setup"><span data-icon="phone"></span>Scam Simulator</a>
+          <a class="side-link" href="#progress" data-route="progress"><span data-icon="chart"></span>My Progress</a>
+          <a class="side-link" href="#help" data-route="help"><span data-icon="help"></span>Help</a>
+        </nav>
+      </div>
+      <div class="side-footer">
+        <a class="side-link" href="#settings" data-route="settings"><span data-icon="settings"></span>Settings &amp; Privacy</a>
+        <button class="side-account-btn" id="auth-btn" type="button">
+          <span data-icon="user"></span>
+          <span id="auth-btn-label">Sign in</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace" id="main-content">
+      <div class="page-wrap">
+
+        <section class="v on" id="v-dashboard">
+          <div class="page-head">
+            <div class="eyebrow"><span data-icon="shield"></span>Consumer Fraud Readiness</div>
+            <h1 id="dash-heading">Stay prepared before a real scam call arrives</h1>
+            <p>Check suspicious messages for warning signs, practise resisting realistic voice calls in a safe simulation, and build calmer instincts over time.</p>
+          </div>
+
+          <div class="hero-actions">
+            <div class="cta-card featured">
+              <div>
+                <div class="eyebrow" style="color:#FCD34D">Step 1 · Investigate</div>
+                <h2>Check a suspicious message</h2>
+                <p>Upload a screenshot or voice note, or paste an SMS, WhatsApp message, or email. See the exact warning signs and turn it into a safe practice call.</p>
+              </div>
+              <div>
+                <a class="btn" href="#detective">Check a suspicious message <span data-icon="arrowRight"></span></a>
+              </div>
+            </div>
+
+            <div class="cta-card">
+              <div>
+                <div class="eyebrow">Step 2 · Practise</div>
+                <h2>Start a practice call</h2>
+                <p>Rehearse handling Digital Arrest, Bank KYC, UPI Refund, Fake Job, Tech Support, or Electricity Bill calls in English, Hindi, Hinglish, or Marathi.</p>
+              </div>
+              <div>
+                <a class="btn navy" href="#setup">Start practice call <span data-icon="phone"></span></a>
+              </div>
+            </div>
+          </div>
+
+          <div id="dash-dynamic" class="stack-lg">
+            <div class="surface">
+              <div class="skeleton" style="width:38%"></div>
+              <div class="skeleton stack-sm" style="width:72%"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="v" id="v-detective">
+          <div class="page-head">
+            <h1>Scam Detective</h1>
+            <p>Inspect a suspicious SMS, WhatsApp message, email, screenshot, or voice note. Links are never opened, and uploaded content is not saved.</p>
+          </div>
+
+          <div class="surface">
+            <div>
+              <label class="field-label" for="det-text">Paste suspicious message text</label>
+              <textarea id="det-text" maxlength="8000" placeholder="Example: Dear customer, your electricity connection will be disconnected tonight at 9:30 PM because your bill failed to update..."></textarea>
+            </div>
+
+            <div class="stack-md">
+              <label class="field-label" for="afile">Upload a screenshot or voice note</label>
+              <div class="dropzone" id="det-drop" tabindex="0" role="button" aria-label="Upload screenshot or audio file">
+                <div style="color:var(--navy);margin-bottom:6px"><span data-icon="upload"></span></div>
+                <div style="font-weight:600;color:var(--navy)">Drag and drop a file here, or click to browse</div>
+                <div class="mu small" style="margin-top:4px">PNG, JPG, WebP screenshots or MP3, WAV, OGG, M4A voice notes (max 10 MB)</div>
+                <input type="file" id="afile" accept="image/png,image/jpeg,image/webp,audio/*" hidden>
+              </div>
+              <div id="det-preview" hidden></div>
+            </div>
+
+            <div class="stack-md" style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="abtn" type="button">Analyse warning signs</button>
+              <button class="btn secondary" id="det-clear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="ares" class="stack-lg"></div>
+        </section>
+
+        <section class="v" id="v-setup">
+          <div class="page-head">
+            <h1>AI Scam Simulator</h1>
+            <p>Practise responding to pressure on a simulated voice call. Use headphones if available so the microphone captures only your voice.</p>
+          </div>
+
+          <div class="surface">
+            <div>
+              <label class="field-label">1. Select a scenario</label>
+              <div class="grid-auto" id="sclist"></div>
+            </div>
+
+            <div class="stack-lg">
+              <label class="field-label">2. Select language</label>
+              <div class="grid-auto">
+                <label class="opt"><input type="radio" name="lang" value="english"><span><b>English</b><br><span class="mu small">Indian-accented English</span></span></label>
+                <label class="opt"><input type="radio" name="lang" value="hindi"><span><b>Hindi</b><br><span class="mu small">Everyday spoken Hindi</span></span></label>
+                <label class="opt"><input type="radio" name="lang" value="hinglish" checked><span><b>Hinglish</b><br><span class="mu small">Natural Hindi-English mix</span></span></label>
+                <label class="opt"><input type="radio" name="lang" value="marathi"><span><b>Marathi</b><br><span class="mu small">Experimental support</span></span></label>
+              </div>
+            </div>
+
+            <div class="stack-lg">
+              <label class="field-label">3. Select difficulty</label>
+              <div class="grid-3">
+                <label class="opt"><input type="radio" name="diff" value="beginner" checked><span><b>Beginner</b><br><span class="mu small">Clear warning signs</span></span></label>
+                <label class="opt"><input type="radio" name="diff" value="intermediate"><span><b>Intermediate</b><br><span class="mu small">Counters first doubts</span></span></label>
+                <label class="opt"><input type="radio" name="diff" value="advanced"><span><b>Advanced</b><br><span class="mu small">Calm, persistent pressure</span></span></label>
+              </div>
+            </div>
+
+            <div class="alert-box warn stack-lg">
+              <span data-icon="alert" style="flex:none;margin-top:2px"></span>
+              <div>
+                <b>Training simulation notice:</b> Every persona, agency, and case reference is fictional. Never read out real OTPs, passwords, Aadhaar, PAN, or bank details.
+                <label style="display:flex;gap:8px;margin-top:10px;cursor:pointer;align-items:center;font-weight:600">
+                  <input type="checkbox" id="ack">I understand this is a practice simulation.
+                </label>
+              </div>
+            </div>
+
+            <div class="stack-md">
+              <button class="btn" id="go" type="button" disabled>Start practice call <span data-icon="phone"></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="v" id="v-call">
+          <div class="call-stage">
+            <div class="sim-pill" aria-live="polite">
+              <span class="dot" id="dot"></span>
+              <span id="status">Incoming simulation</span>
+            </div>
+
+            <div class="caller-avatar ringing" id="ring">
+              <span data-icon="phone" data-size="34"></span>
+            </div>
+
+            <div>
+              <h2 id="caller-name">Inspector Rathore</h2>
+              <div style="color:#94A3B8;font-size:14px;margin-top:4px" id="sub">Fictional agency · Practice simulation</div>
+            </div>
+
+            <div class="call-timer" id="timer" hidden>00:00</div>
+            <canvas id="wave" width="1040" height="164" hidden aria-label="Live call audio waveform"></canvas>
+
+            <div class="sim-pill" id="who" hidden aria-live="polite">
+              <span data-icon="mic" data-size="14"></span>
+              <span id="who-text">Listening…</span>
+            </div>
+
+            <div class="alert-box danger" id="warn" role="alert" hidden style="max-width:540px;text-align:left">
+              <span data-icon="alert" style="flex:none;margin-top:2px"></span>
+              <div>This is a practice simulation. Never share real OTPs, Aadhaar, passwords, or banking details.</div>
+            </div>
+
+            <div class="alert-box danger" id="err" role="alert" hidden style="max-width:540px;text-align:left"></div>
+
+            <div class="call-controls" id="incoming">
+              <button class="btn danger" id="decline" type="button"><span data-icon="phoneOff"></span>Decline</button>
+              <button class="btn" id="answer" type="button"><span data-icon="phone"></span>Answer call</button>
+            </div>
+
+            <div class="call-controls" id="active-controls" hidden>
+              <button class="btn call-ghost" id="mute-btn" type="button" aria-pressed="false">
+                <span id="mute-icon" data-icon="mic"></span>
+                <span id="mute-label">Mute</span>
+              </button>
+              <button class="btn danger" id="end" type="button">
+                <span data-icon="phoneOff"></span>End call
+              </button>
+              <button class="btn call-ghost" id="trtoggle" type="button">Show transcript</button>
+            </div>
+
+            <div class="tr-box" id="tr" hidden></div>
+          </div>
+        </section>
+
+        <section class="v" id="v-debrief">
+          <div id="deb"></div>
+        </section>
+
+        <section class="v" id="v-progress">
+          <div class="row-between page-head">
+            <div>
+              <h1>My Progress</h1>
+              <p>Personal Scam Coach — review completed sessions, strengths, recurring blind spots, and recommended exercises.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="#setup">New practice call</a>
+              <button class="btn secondary" id="clear-history-btn" type="button">Delete saved history</button>
+            </div>
+          </div>
+          <div id="progress-body"></div>
+        </section>
+
+        <section class="v" id="v-help">
+          <div class="page-head">
+            <h1>Help &amp; Official Reporting (India)</h1>
+            <p>Practical next steps if you suspect a scam or have already transferred money.</p>
+          </div>
+
+          <div class="alert-box warn">
+            <span data-icon="alert" style="flex:none;margin-top:2px"></span>
+            <div><b>Independent educational tool:</b> Chaukanna has no government partnership and does not file complaints or contact authorities on your behalf. Use the official channels below directly.</div>
+          </div>
+
+          <div class="surface stack-md" style="border-left:4px solid var(--red)">
+            <h2 style="font-size:22px;margin-bottom:8px">If money has already been transferred</h2>
+            <p class="mu">Act immediately. Reporting within the first few hours gives banks the best chance to freeze funds before they are withdrawn.</p>
+
+            <div class="grid-2 stack-md">
+              <div class="surface-subtle">
+                <div class="mu small" style="font-weight:600">National Financial Cyber Fraud Helpline</div>
+                <div class="helpline-num">1930</div>
+                <p class="mu small">Call 1930 immediately from any phone in India.</p>
+              </div>
+              <div class="surface-subtle">
+                <div class="mu small" style="font-weight:600">National Cyber Crime Reporting Portal</div>
+                <p style="margin:8px 0"><a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="color:var(--info);font-weight:700;text-decoration:underline">https://cybercrime.gov.in</a></p>
+                <p class="mu small">Submit transaction IDs, UTR numbers, and screenshots.</p>
+              </div>
+            </div>
+
+            <ul class="stack-md" style="margin-left:20px;line-height:1.7;color:var(--text-2)">
+              <li>Contact your bank immediately through official channels to freeze your account, UPI ID, or card.</li>
+              <li>Preserve SMS alerts, UPI reference / UTR numbers, caller phone numbers, and chat screenshots.</li>
+              <li>Never pay an "unfreeze fee" or "recovery charge" to anyone claiming they can refund lost funds.</li>
+            </ul>
+          </div>
+
+          <div class="grid-2 stack-md">
+            <div class="surface">
+              <h2 style="font-size:20px;margin-bottom:8px">Contact your bank safely</h2>
+              <ul style="margin-left:18px;line-height:1.7;color:var(--text-2);font-size:14px">
+                <li>Call the customer care number printed on the <b>back of your debit or credit card</b>.</li>
+                <li>Open your bank's <b>official mobile app</b> or visit your branch in person.</li>
+                <li>Never trust phone numbers sent inside SMS/WhatsApp messages or unverified search ads.</li>
+              </ul>
+            </div>
+
+            <div class="surface">
+              <h2 style="font-size:20px;margin-bottom:8px">Report suspicious calls &amp; messages</h2>
+              <p class="mu" style="font-size:14px">Even if you did not lose money, reporting helps telecom authorities block fraudulent numbers.</p>
+              <p class="stack-sm" style="font-size:14px">
+                Visit <b>Sanchar Saathi</b> (Department of Telecommunications):
+                <br><a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer" style="color:var(--info);font-weight:700;text-decoration:underline">https://sancharsaathi.gov.in</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="v" id="v-settings">
+          <div class="page-head">
+            <h1>Settings &amp; Privacy</h1>
+            <p>Manage your account, default simulation language and difficulty, and data retention.</p>
+          </div>
+          <div id="settings-body"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="row-between">
+        <h2 id="auth-modal-title" style="font-size:20px">Your Chaukanna account</h2>
+        <button class="btn secondary sm" id="auth-close" type="button" aria-label="Close dialog"><span data-icon="close"></span></button>
+      </div>
+      <p class="mu small stack-sm">Sign in so the practice caller uses your name naturally and your training history stays saved.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" type="button">Sign in</button>
+        <button class="auth-tab" id="tab-register" type="button">Create account</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="auth-name-wrap" hidden style="margin-bottom:12px">
+          <label class="field-label" for="auth-name">Your name (used during practice calls)</label>
+          <input id="auth-name" type="text" maxlength="40" placeholder="e.g. Pranav">
+        </div>
+        <div style="margin-bottom:12px">
+          <label class="field-label" for="auth-email">Email</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com">
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="field-label" for="auth-pass">Password</label>
+          <input id="auth-pass" type="password" required minlength="6" placeholder="At least 6 characters">
+        </div>
+        <div id="auth-err" class="alert-box danger" hidden style="margin-bottom:12px"></div>
+        <button class="btn" id="auth-submit" type="submit" style="width:100%">Sign in</button>
+      </form>
+
+      <div id="auth-signed-in-box" hidden class="stack-md">
+        <p class="mu small" id="auth-signed-info"></p>
+        <button class="btn secondary stack-sm" id="auth-logout-btn" type="button" style="width:100%">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js?v=20261219b"></script>
+</body>
+</html>

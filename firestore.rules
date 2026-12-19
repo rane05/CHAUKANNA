@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // User profile & settings: strictly private to the signed-in user
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Practice sessions: readable/writable only by the owning user.
+    // Family Challenge creators read challenge results via the Cloud Run backend
+    // (which enforces consent gating on transcripts).
+    match /sessions/{sessionId} {
+      allow read, delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Family Challenges: creator manages their own challenges;
+    // public invite lookup happens through the backend API so manage_key stays hidden.
+    match /challenges/{code} {
+      allow read, update, delete: if isSignedIn() && resource.data.creator_uid == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.creator_uid == request.auth.uid;
+    }
+  }
+}
