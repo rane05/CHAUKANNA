@@ -184,14 +184,41 @@ async def handle_call_ws(
                                     await ws.send_bytes(inline.data)
                     tool_call = getattr(msg, "tool_call", None)
                     if tool_call:
-                        responses = [
-                            types.FunctionResponse(id=fc.id, name=fc.name, response={"ok": True})
-                            for fc in tool_call.function_calls
-                        ]
-                        await session.send_tool_response(function_responses=responses)
-                        if not state["ending"]:
-                            state["ending"] = True
-                            asyncio.create_task(later(5))
+                        user_turn_count = sum(1 for x in segs if x.get("speaker") == "user") + (
+                            1 if cur.get("who") == "user" and cur.get("text", "").strip() else 0
+                        )
+                        elapsed = time.time() - t0
+                        allow_end = state["warned"] or (user_turn_count >= 4) or (elapsed >= 90)
+                        if allow_end:
+                            responses = [
+                                types.FunctionResponse(id=fc.id, name=fc.name, response={"ok": True})
+                                for fc in tool_call.function_calls
+                            ]
+                            await session.send_tool_response(function_responses=responses)
+                            if not state["ending"]:
+                                state["ending"] = True
+                                asyncio.create_task(later(5))
+                        else:
+                            config.log_event(
+                                logger,
+                                20,
+                                "live_early_end_blocked",
+                                sid=sid,
+                                user_turns=user_turn_count,
+                                elapsed=round(elapsed, 1),
+                            )
+                            responses = [
+                                types.FunctionResponse(
+                                    id=fc.id,
+                                    name=fc.name,
+                                    response={
+                                        "ok": False,
+                                        "instruction": "Too early to end the call. Stay in character, continue conversing naturally, and counter their doubts.",
+                                    },
+                                )
+                                for fc in tool_call.function_calls
+                            ]
+                            await session.send_tool_response(function_responses=responses)
                     if getattr(msg, "go_away", None):
                         config.log_event(logger, 30, "live_go_away", sid=sid)
                         if not state["ending"]:
